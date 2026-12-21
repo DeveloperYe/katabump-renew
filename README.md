@@ -13,9 +13,9 @@
 ## 当前状态（2026-12-21）
 
 - 主账号服务器 `6b09912867b6` 原到期 2026-12-21；用户已于 2026-12-20 手动 Renew，按每 4 天规则新到期日应为 **2026-12-25**，下次窗口约 **2026-12-24**。
-- 旧仓库的 `USERS_JSON` secret 无法读出（GitHub secrets 只写），**需要在本仓库重新添加一次**。
-- 2026-12-18 起 GitHub Actions 出口被 Cloudflare Turnstile 拒绝（token=0、交互式验证 failure），**目前还必须配一个非 GitHub 出口的 `HTTP_PROXY`**，否则登录仍会失败。
-- 以上两项没解决前，自动续期不会成功；到期前请以手动 Renew 兜底。
+- `USERS_JSON` 已于 2026-12-21 05:39 UTC 写入本仓库（旧仓库的 secret 无法读出，是重新写入的，不是复制）。
+- 2026-12-18 起 GitHub Actions 出口被 Cloudflare Turnstile 拒绝（token=0、交互式验证 failure），**还必须配一个非 GitHub 出口的 `HTTP_PROXY`**，否则登录仍会失败。
+- 因此自动续期目前仍不能成功；到期前请以手动 Renew 兜底。
 
 ## Secrets
 
@@ -28,6 +28,8 @@
 | `TG_BOT_TOKEN` / `TG_CHAT_ID` | — | 可选，Telegram 通知 |
 
 不要把凭据写进任何文件或 commit；只放 Secrets。
+
+当前：`USERS_JSON` 已配置；`HTTP_PROXY` 未配置。
 
 ## 运行
 
